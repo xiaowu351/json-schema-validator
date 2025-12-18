@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.networknt.schema.SpecificationVersion;
 import com.networknt.schema.format.Formats;
+import com.networknt.schema.keyword.ForbiddenNameKeyword;
 import com.networknt.schema.keyword.NonValidationKeyword;
 import com.networknt.schema.keyword.KeywordType;
 
@@ -37,6 +38,7 @@ public class Draft202012 {
                     .idKeyword(ID_KEYWORD)
                     .formats(Formats.DEFAULT)
                     .keywords(KeywordType.getKeywords(SpecificationVersion.DRAFT_2020_12))
+                    .keyword(new ForbiddenNameKeyword())
                     // keywords that may validly exist, but have no validation aspect to them
                     .keywords(Collections.singletonList(
 		                    new NonValidationKeyword("definitions")
